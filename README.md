@@ -38,5 +38,6 @@ If you use or share this database, or a database made from it, credit the source
 - `nutrients`: the name and unit of each `micros` key.
 - `sources`: each source's language and region.
 - `names` and `names_fts`: a full-text index of every food's names in every language, and its brands.
+- `tokens`: every word of that index, with the number of index rows that have it. The app uses it to correct typos in a search.
 
 Open Food Facts is crowd-sourced. Values can have errors. The build leaves out products whose energy doesn't match their protein, carbohydrates, fat, fibre and alcohol within 15%.
