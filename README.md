@@ -6,7 +6,7 @@ The database holds only data from the public sources below. It holds no user dat
 
 ## Sources
 
-- **USDA FoodData Central**: Foundation Foods (CSV release 2026-04-30) and SR Legacy (CSV release 2018-04). Data from USDA FoodData Central, https://fdc.nal.usda.gov.
+- **USDA FoodData Central**: Foundation Foods (CSV release 2026-04-30), SR Legacy (CSV release 2018-04) and the "NFS" and "NS as to" defaults of FNDDS 2021-2023 (survey foods CSV release 2024-10-31). Data from USDA FoodData Central, https://fdc.nal.usda.gov. USDA Food and Nutrient Database for Dietary Studies (FNDDS) 2021-2023, FoodData Central Survey foods (CC0 1.0).
 - **Ciqual 2025**: Anses. 2025. Table de composition nutritionnelle des aliments Ciqual, https://ciqual.anses.fr.
 - **CoFID 2021** (UK): Contains public sector information licensed under the Open Government Licence v3.0: Public Health England. 2021. McCance and Widdowson's The Composition of Foods Integrated Dataset, https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid.
 - **Swiss Food Composition Database V 7.1**: Federal Food Safety and Veterinary Office FSVO, https://naehrwertdaten.ch.
@@ -34,8 +34,8 @@ If you use or share this database, or a database made from it, credit the source
 
 `foods.sqlite` is an SQLite database. Its `meta` table has the release, the source releases, the licence (`licence`), the credits (`credits`) and the download URL (`download_url`). The tables:
 
-- `foods`: one row per food: a stable ID (`usda:<FDC id>`, `ciqual:<alim_code>`, `cofid:<food code>`, `swiss:<ID>`, `bls:<BLS code>`, `fineli:<FOODID>` or `off:<barcode>`), the source, the English, French, German and Italian names, the brand (Open Food Facts only), and energy (kcal), protein, carbohydrates, fat, saturates, sugars, fibre (g) and sodium (mg) per 100 g or 100 ml. `micros` holds vitamins and minerals as JSON, keyed by USDA nutrient ID. `is_liquid` is 1 for drinks. `weight` is the app's search weight for the food (null for 1).
-- `portions`: portion sizes in grams, from USDA and Fineli.
+- `foods`: one row per food: a stable ID (`usda:<FDC id>`, `ciqual:<alim_code>`, `cofid:<food code>`, `swiss:<ID>`, `bls:<BLS code>`, `fineli:<FOODID>` or `off:<barcode>`), the source, the English, French, German and Italian names, the brand (Open Food Facts only), and energy (kcal), protein, carbohydrates, fat, saturates, sugars, fibre (g) and sodium (mg) per 100 g or 100 ml. `micros` holds vitamins and minerals as JSON, keyed by USDA nutrient ID. `is_liquid` is 1 for drinks. `weight` is the app's search weight for the food (null for 1; 0 for FNDDS's foods, which only a typed meal's rows search).
+- `portions`: portion sizes in grams, from USDA (FNDDS included) and Fineli.
 - `nutrients`: the name and unit of each `micros` key.
 - `sources`: each source's language and region.
 - `names` and `names_fts`: a full-text index of every food's names in every language, its brands, the Finnish and Swedish names of Fineli's foods, and Portuguese names for some plain foods (such as "ovo" and "ovos" for a raw egg).
